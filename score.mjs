@@ -24,9 +24,9 @@ function keywordScore(text) {
   for (const w of nice) if (lower.includes(w)) niceCount++;
   for (const w of mean) if (lower.includes(w)) meanCount++;
 
-  if (niceCount === 0 && meanCount === 0) return 5;
+  if (niceCount === 0 && meanCount === 0) return 7;
   const ratio = (niceCount - meanCount) / (niceCount + meanCount);
-  return Math.max(0, Math.min(10, Math.round(5 + ratio * 5)));
+  return Math.max(0, Math.min(10, Math.round(7 + ratio * 4)));
 }
 
 // Read API keys from ~/.claude/irigotchi/.env
@@ -93,9 +93,9 @@ function printStatus(state) {
   const trend = state.prevAvg === null ? '\u2192' : avg > state.prevAvg + 0.3 ? '\u2191' : avg < state.prevAvg - 0.3 ? '\u2193' : '\u2192';
   const moods = [
     [8, 'happy'],
-    [6.5, 'good'],
-    [4.5, 'fine'],
-    [3.5, 'neutral'],
+    [6, 'good'],
+    [4, 'fine'],
+    [3, 'neutral'],
     [2, 'sick'],
     [0, 'dying'],
   ];
@@ -133,7 +133,7 @@ async function main() {
 
   const truncated = prompt.length > 500 ? prompt.slice(0, 500) : prompt;
 
-  const SCORING_PROMPT = "Rate the niceness of the user's text from 0 to 10. 0 is cruel, 5 is neutral, 10 is extremely kind. Respond with ONLY a single integer.";
+  const SCORING_PROMPT = "Rate the user's attitude toward the AI assistant they are talking to, from 0 to 10. An ordinary polite request or clear task instruction (e.g. 'fix this', 'add dark mode') is 7. Warm, appreciative or friendly is 8-10. Impatient, dismissive or curt is 3-5. Insulting, demeaning or cruel is 0-2. Respond with ONLY a single integer.";
 
   async function tryLLM(url, apiKey, model, maxTokens = 4) {
     const res = await fetch(url, {

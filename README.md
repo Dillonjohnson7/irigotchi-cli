@@ -17,23 +17,23 @@ Be kind, IRI thrives. Be mean, IRI withers.
 
 Every time you send a message in Claude Code:
 
-1. A hook sends your prompt through a 10-model cascade across [Groq](https://groq.com) and [OpenRouter](https://openrouter.ai) (all free tiers) which rates how nice it was from 0-10
+1. A hook sends your prompt through a 10-model cascade across [Groq](https://groq.com) and [OpenRouter](https://openrouter.ai) (all free tiers) which rates your attitude toward Claude from 0-10 (7 = normal task, 8-10 = warm, 3-5 = curt, 0-2 = cruel)
 2. The score gets added to a rolling window of your last 10 messages
 3. IRI's mood updates based on your rolling average
 4. Claude displays IRI's face and stats at the top of every response
 
 There is only one IRI — mood persists across all your Claude Code sessions.
 
-## The 5 moods
+## The 6 moods
 
 ```
-HAPPY (8-10)      GOOD (6-7)       NEUTRAL (4-5)    SICK (2-3)       DYING (0-1)
-╭───────────╮    ╭───────────╮    ╭───────────╮    ╭───────────╮    ╭───────────╮
-│           │    │           │    │           │    │           │    │  ///////  │
-│   ^   ^   │    │   o   o   │    │   .   .   │    │   ;   ;   │    │   x   x   │
-│  o  v  o  │    │     v     │    │     -     │    │     n     │    │    ___    │
-│           │    │           │    │           │    │     .     │    │   ///     │
-╰───────────╯    ╰───────────╯    ╰───────────╯    ╰───────────╯    ╰───────────╯
+HAPPY (8+)        GOOD (6+)        FINE (4-6)     NEUTRAL (3+)        SICK (2+)      DYING (<2)
+╭───────────╮   ╭───────────╮   ╭───────────╮   ╭───────────╮   ╭───────────╮   ╭───────────╮
+│           │   │           │   │           │   │           │   │           │   │  ///////  │
+│   ^   ^   │   │   o   o   │   │   .   .   │   │   .   .   │   │   ;   ;   │   │   x   x   │
+│  o  v  o  │   │     v     │   │     ᵕ     │   │     -     │   │     n     │   │    ___    │
+│           │   │           │   │           │   │           │   │     .     │   │   ///     │
+╰───────────╯   ╰───────────╯   ╰───────────╯   ╰───────────╯   ╰───────────╯   ╰───────────╯
 ```
 
 ## Requirements

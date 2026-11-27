@@ -1,6 +1,6 @@
 {
   "name": "irigotchi",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A Tamagotchi for your vibe with Claude Code",
   "type": "module",
   "bin": {
